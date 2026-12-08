@@ -1,4 +1,5 @@
 import express from 'express';
+import { rateLimit } from 'express-rate-limit';
 import pg from 'pg';
 import Stripe from 'stripe';
 import { createHash, randomBytes, randomUUID, scrypt as scryptCallback, timingSafeEqual } from 'node:crypto';
@@ -17,6 +18,7 @@ const stripe = STRIPE_SECRET_KEY ? new Stripe(STRIPE_SECRET_KEY) : null;
 const scrypt = promisify(scryptCallback);
 const app = express();
 app.disable('x-powered-by');
+app.use(rateLimit({ windowMs: 60 * 1000, limit: 600, standardHeaders: 'draft-8', legacyHeaders: false }));
 const hash = value => createHash('sha256').update(value).digest('hex');
 const secureCookie = baseUrl.protocol === 'https:' ? '; Secure' : '';
 const cookie = (value, age) => `session=${value}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${age}${secureCookie}`;
@@ -55,17 +57,13 @@ app.use('/api', (req, res, next) => {
   next();
 });
 
-const authAttempts = new Map();
-function limitAuth(req, res, next) {
-  const now = Date.now();
-  for (const [key, entry] of authAttempts) if (entry.until <= now) authAttempts.delete(key);
-  const key = req.ip;
-  const entry = authAttempts.get(key) || { count: 0, until: now + 15 * 60 * 1000 };
-  entry.count++;
-  authAttempts.set(key, entry);
-  if (entry.count > 30) return res.status(429).json({ error: 'Too many requests. Try again later.' });
-  next();
-}
+const limitAuth = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 30,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false,
+  message: { error: 'Too many requests. Try again later.' }
+});
 
 async function createSession(res, userId) {
   const token = randomBytes(32).toString('hex');

@@ -31,7 +31,7 @@ Configure Stripe to send `checkout.session.completed` and `checkout.session.asyn
 
 ## Production
 
-Build with `npm run build`, set `NODE_ENV=production`, `DATABASE_URL`, the Stripe variables, and `BASE_URL` to the exact public HTTPS origin (without a trailing slash), then run `npm run server`. The Node server serves the built application and API on `PORT` (3000 by default). Terminate TLS at a trusted proxy. Configure PostgreSQL connections and backups for the deployment. Set up Stripe webhook delivery and monitor failures; without it purchases will not unlock. Authentication rate limiting is process-local; a multi-instance deployment needs shared rate limiting and operational monitoring at the edge.
+Build with `npm run build`, set `NODE_ENV=production`, `DATABASE_URL`, the Stripe variables, and `BASE_URL` to the exact public HTTPS origin (without a trailing slash), then run `npm run server`. The Node server serves the built application and API on `PORT` (3000 by default). Terminate TLS at a trusted proxy. Configure PostgreSQL connections and backups for the deployment. Set up Stripe webhook delivery and monitor failures; without it purchases will not unlock. Rate limits are process-local and, behind a proxy, apply to the proxy's address. A multi-instance or proxied deployment needs shared, per-client rate limiting and operational monitoring at the edge; ensure Stripe webhook delivery is not blocked.
 
 ## Content and tests
 
