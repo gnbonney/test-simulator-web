@@ -1,0 +1,129 @@
+{
+  "id": "ccar-f",
+  "title": "Claude Certified Architect – Foundations",
+  "code": "CCAR-F",
+  "description": "An independent, original practice set covering the five architect foundations domains. Not affiliated with or endorsed by Anthropic.",
+  "durationMinutes": 120,
+  "questions": [
+    {
+      "id": "agent-loop",
+      "topic": "Agentic Architecture & Orchestration",
+      "prompt": "A support agent receives a response with stop_reason tool_use. What should the application do next?",
+      "options": ["Execute the requested tool, append its result, and continue the conversation", "Treat the response as the final answer", "Restart the conversation without the tool result", "Parse the response text for the word done"],
+      "answer": 0,
+      "explanation": "The application executes requested tools and returns their results to the model before continuing the agent loop."
+    },
+    {
+      "id": "refund-gate",
+      "topic": "Agentic Architecture & Orchestration",
+      "prompt": "An agent can issue refunds. How should a team enforce a maximum refund amount?",
+      "options": ["Ask the model to remember the limit", "Check the amount in application code before executing the refund", "Hide the limit from the tool description", "Rely on the customer's sentiment"],
+      "answer": 1,
+      "explanation": "Business-critical limits should be enforced deterministically outside the model."
+    },
+    {
+      "id": "delegation",
+      "topic": "Agentic Architecture & Orchestration",
+      "prompt": "A coordinator delegates independent research tasks to subagents. What helps each subagent work effectively?",
+      "options": ["Assume it can see the coordinator's entire conversation", "Give it an explicit task, relevant context, and expected output", "Give every subagent unrelated credentials", "Require sequential execution for all independent tasks"],
+      "answer": 1,
+      "explanation": "Subagents need the relevant context and a clear output contract supplied explicitly."
+    },
+    {
+      "id": "tool-routing",
+      "topic": "Tool Design & MCP Integration",
+      "prompt": "An agent repeatedly picks the wrong search tool. Which change is most useful first?",
+      "options": ["Write distinct tool descriptions explaining when each should be used", "Remove all error messages", "Rename the assistant", "Increase the temperature"],
+      "answer": 0,
+      "explanation": "Clear tool descriptions distinguish capabilities and guide tool selection."
+    },
+    {
+      "id": "tool-errors",
+      "topic": "Tool Design & MCP Integration",
+      "prompt": "An MCP tool cannot reach an upstream service. What should it return to support recovery?",
+      "options": ["A fabricated successful result", "A structured error that identifies the failure and whether retrying may help", "An empty string that looks like success", "The service's secret credentials"],
+      "answer": 1,
+      "explanation": "Structured errors let the agent distinguish failures from valid results and choose a recovery path."
+    },
+    {
+      "id": "least-privilege",
+      "topic": "Tool Design & MCP Integration",
+      "prompt": "A read-only research agent connects to an MCP server. Which access design is safest?",
+      "options": ["Give it administrative access in case it needs it later", "Expose only the tools and permissions needed for research", "Put credentials in the prompt", "Allow all users to modify server configuration"],
+      "answer": 1,
+      "explanation": "Least privilege limits the consequences of mistakes or malicious content."
+    },
+    {
+      "id": "project-instructions",
+      "topic": "Claude Code Configuration & Workflows",
+      "prompt": "A team wants shared project instructions to be available to Claude Code contributors. Where should they maintain them?",
+      "options": ["In a project CLAUDE.md checked into the repository", "Only in a developer's private shell history", "In a temporary terminal message", "In a production API key"],
+      "answer": 0,
+      "explanation": "A project CLAUDE.md provides shared instructions in the repository."
+    },
+    {
+      "id": "plan-mode",
+      "topic": "Claude Code Configuration & Workflows",
+      "prompt": "A large refactor has uncertain scope. What is a useful first step in Claude Code?",
+      "options": ["Delete the test suite", "Use a planning workflow to inspect and propose changes before implementation", "Run every destructive command immediately", "Skip understanding the repository"],
+      "answer": 1,
+      "explanation": "Planning supports investigation and review before changing a complex codebase."
+    },
+    {
+      "id": "ci-review",
+      "topic": "Claude Code Configuration & Workflows",
+      "prompt": "A CI code review produces too many speculative findings. What is the best adjustment?",
+      "options": ["Require actionable findings supported by specific code evidence", "Report every imaginable issue", "Remove the diff from the input", "Treat every style preference as a security defect"],
+      "answer": 0,
+      "explanation": "Explicit criteria and evidence improve the usefulness and precision of automated reviews."
+    },
+    {
+      "id": "schema",
+      "topic": "Prompt Engineering & Structured Output",
+      "prompt": "An extraction system must represent missing dates without guessing. How should its schema handle them?",
+      "options": ["Require a made-up date", "Allow a null value and instruct the model to use it when the date is absent", "Convert every missing date to today's date", "Discard all other fields"],
+      "answer": 1,
+      "explanation": "An explicit nullable value lets the model represent missing information without inventing it."
+    },
+    {
+      "id": "validation",
+      "topic": "Prompt Engineering & Structured Output",
+      "prompt": "A model returns structured data for an order-processing system. What should happen before using it?",
+      "options": ["Validate it against the schema and business rules", "Assume valid JSON guarantees the order is correct", "Execute it as code", "Ignore all validation failures"],
+      "answer": 0,
+      "explanation": "Schema and business validation are needed even when output is syntactically valid."
+    },
+    {
+      "id": "examples",
+      "topic": "Prompt Engineering & Structured Output",
+      "prompt": "A classifier confuses two similar categories. Which prompt improvement is most targeted?",
+      "options": ["Add representative examples that clarify the boundary between the categories", "Repeat the same vague instruction in capitals", "Remove the category definitions", "Ask it to choose randomly"],
+      "answer": 0,
+      "explanation": "Representative examples make ambiguous decision boundaries clearer."
+    },
+    {
+      "id": "context",
+      "topic": "Context Management & Reliability",
+      "prompt": "A long-running research task approaches its context limit. What should be preserved in a handoff summary?",
+      "options": ["Only a generic statement that work occurred", "Decisions, unresolved questions, relevant evidence and sources", "Every unrelated debug log", "Credentials for all services"],
+      "answer": 1,
+      "explanation": "A useful handoff retains the information needed to continue and verify the work."
+    },
+    {
+      "id": "truncation",
+      "topic": "Context Management & Reliability",
+      "prompt": "An API response ends because max_tokens was reached. How should the application handle it?",
+      "options": ["Treat the truncated response as complete", "Detect truncation and retry or split the task as appropriate", "Silently remove the last field", "Assume the model refused"],
+      "answer": 1,
+      "explanation": "A max_tokens stop indicates truncation and requires explicit handling."
+    },
+    {
+      "id": "escalation",
+      "topic": "Context Management & Reliability",
+      "prompt": "A support agent lacks enough information to safely resolve a sensitive account issue. What should it do?",
+      "options": ["Invent the missing information", "Escalate with a structured summary to a human", "Keep retrying indefinitely", "Perform an irreversible action"],
+      "answer": 1,
+      "explanation": "Escalation is appropriate when uncertainty makes autonomous action unsafe."
+    }
+  ]
+}
