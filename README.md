@@ -8,16 +8,19 @@ The interface simulates a focused testing environment and warns when the browser
 
 ## Local setup
 
-Requires Node.js 22.12 or newer, npm, and PostgreSQL. Create an empty PostgreSQL database and install dependencies:
+Requires Node.js 22.12 or newer, npm, and a running PostgreSQL instance. Create an empty database (once), then install dependencies and start the API:
 
 ```sh
+psql -U postgres -h localhost -c "CREATE DATABASE examwise;"
 npm ci
-export DATABASE_URL="postgresql://localhost/examwise"
+export DATABASE_URL="postgresql://postgres:YOUR_PASSWORD@localhost:5432/examwise"
 export BASE_URL="http://localhost:5173"
 npm run server
 ```
 
-In another terminal run `npm run dev`, then visit http://localhost:5173. The server creates its tables on startup; the database user needs permission to create tables and indexes. The development server proxies API requests to port 3000. Use `PORT` to change the backend port (and update the Vite proxy if developing on another port).
+Replace `YOUR_PASSWORD` with the password for your Postgres user (the one set during install on Windows, or your local role’s password). URL-encode reserved characters in the password (`@`, `#`, `/`, `%`, and so on). If your local Postgres allows passwordless connections (trust/peer auth), you can omit the user and password: `postgresql://localhost/examwise`.
+
+The Node server listens on port 3000 by default and creates its tables on startup; the database user needs permission to create tables and indexes. In another terminal run `npm run dev`, then visit http://localhost:5173. The Vite development server proxies API requests to port 3000. Use `PORT` to change the backend port (and update the Vite proxy if developing on another port).
 
 ## Payments
 
